@@ -2,7 +2,7 @@
 
 Computer science student and Turkish–English interpreter, bridging language and technology.
 
-🌐 **Portfolio:** [See my projects](https://hanansahin.github.io)
+🌐 **Portfolio:** [See my projects](https://hanansahin.github.io/hanansahin/)
 
 💼 **LinkedIn:** [Connect with me](https://www.linkedin.com/in/hanansahin)
 
