@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hanan | Computer Science Student and Turkish–English Interpreter</title>
+<meta name="description" content="Computer science student and Turkish–English interpreter bridging language and technology.">
+<meta name="theme-color" content="#42256F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2342256F'/%3E%3Cpath d='M6 22C6 10 26 10 26 22' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3Ccircle cx='6' cy='22' r='2.2' fill='white'/%3E%3Ccircle cx='26' cy='22' r='2.2' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* To match your LinkedIn cover exactly, change --banner to its hex color. */
+  --banner:#42256F; --on-banner:#FFFFFF; --on-banner-soft:#DCCFF2; --arch:#CDB8F2;
+  --page:#F2EFF6; --sheet:#FFFFFF; --ink:#1E1530; --muted:#5B5370; --line:#E4DEEE;
+  --accent:#6B3FA3; --accent-ink:#FFFFFF; --wash:#EFE9F8;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --banner:#2B1850; --on-banner:#FFFFFF; --on-banner-soft:#CDBDEB; --arch:#B99BEA;
+    --page:#140E1E; --sheet:#1D1530; --ink:#EFEAF7; --muted:#B5AAC9; --line:#33284A;
+    --accent:#B99BEA; --accent-ink:#140E1E; --wash:#2A2042;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--ink);font:400 1.0625rem/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.2em}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+
+/* Banner with the bridge */
+.banner{background:var(--banner);color:var(--on-banner);padding:3.5rem 0 5.75rem}
+.pair{display:grid;grid-template-columns:auto minmax(2.5rem,1fr) auto;align-items:end;gap:.9rem}
+.pair p{margin:0;font:500 clamp(1.15rem,4.8vw,2.2rem)/1.1 var(--serif);letter-spacing:-.01em}
+.pair .en{color:var(--on-banner-soft);font-style:italic;font-weight:400}
+.arch{height:clamp(2.5rem,8vw,4.5rem);border:2px solid var(--arch);border-bottom:0;border-radius:50% 50% 0 0 / 100% 100% 0 0;position:relative;margin-bottom:.4em}
+.arch::before,.arch::after{content:"";position:absolute;bottom:-6px;width:11px;height:11px;border-radius:50%;background:var(--arch)}
+.arch::before{left:-7px}
+.arch::after{right:-7px}
+
+/* One white sheet, like a profile card */
+.sheet{background:var(--sheet);border:1px solid var(--line);border-radius:18px;margin:-3rem 0 2rem;padding:2.25rem clamp(1.25rem,4vw,2.5rem) 2.5rem;box-shadow:0 1px 3px rgba(30,21,48,.06)}
+h1{font:500 clamp(3rem,10vw,4.6rem)/1 var(--serif);letter-spacing:-.025em;margin:0 0 .7rem}
+.role{font-size:1.15rem;line-height:1.55;color:var(--muted);margin:0 0 1rem;max-width:32rem}
+.intro{margin:0 0 1.6rem;max-width:36rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.65rem 1.2rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn.ghost:hover{background:var(--wash)}
+.btn.primary:hover{filter:brightness(1.08)}
+
+.sheet section{margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--line)}
+h2{font:500 1.6rem/1.2 var(--serif);margin:0 0 1.25rem}
+h3{margin:0 0 .2rem}
+
+.project + .project{margin-top:1.5rem}
+.project h3{font:500 1.3rem/1.25 var(--serif)}
+.project p{margin:.2rem 0 .5rem;max-width:36rem}
+.project .links{display:flex;gap:1.25rem;flex-wrap:wrap;font-weight:600;margin:0 0 .35rem}
+.project .tags{color:var(--muted);font-size:.92rem;margin:0}
+
+.row{display:grid;grid-template-columns:8.5rem 1fr;gap:.15rem 1.5rem;margin-bottom:1.4rem}
+.row:last-child{margin-bottom:0}
+.row .when{color:var(--muted);font-size:.95rem;padding-top:.1rem}
+.row h3{font:600 1rem/1.45 var(--sans)}
+.row p{margin:0;color:var(--muted)}
+.row .next{margin-top:.3rem;color:var(--ink);font-size:.97rem;max-width:32rem}
+
+footer{padding:0 0 2.5rem;text-align:center;color:var(--muted);font-size:.92rem}
+
+@media (max-width:40rem){
+  .row{grid-template-columns:1fr}
+  .banner{padding-top:2.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="banner">
+  <div class="wrap">
+    <div class="pair" aria-label="Köprü kurmak means to build a bridge">
+      <p class="tr" lang="tr">Köprü kurmak</p>
+      <div class="arch" aria-hidden="true"></div>
+      <p class="en">to build a bridge</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="sheet">
+    <h1>Hanan</h1>
+    <p class="role">Computer science student and Turkish–English interpreter, bridging language and technology.</p>
+    <p class="intro">I’m finishing my B.S. in Computer Science at the University of Maryland Global Campus in May 2027. I interpret live Turkish–English classes and build software that makes that kind of work easier to run.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://www.linkedin.com/in/hanansahin">Connect on LinkedIn</a>
+      <a class="btn ghost" href="#projects">See projects</a>
+    </div>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h">Projects</h2>
+
+      <article class="project">
+        <h3>The Interpreter’s Dilemma</h3>
+        <p>A browser game that puts you in the interpreter’s seat during a Turkish–English business call. Each scene tests a real decision, then shows what the other person actually understood.</p>
+        <p class="links"><a href="https://hanansahin.github.io/interpreters-dilemma/">Play the game</a></p>
+        <p class="tags">HTML, CSS, JavaScript</p>
+      </article>
+
+      <article class="project">
+        <h3>StudyBuddy</h3>
+        <p>An Android study app, still in development, with a focus timer, task manager, and progress tracker.</p>
+        <p class="links"><a href="https://github.com/hanansahin/StudyBuddy">View on GitHub</a></p>
+        <p class="tags">Kotlin, Jetpack Compose</p>
+      </article>
+
+      <article class="project">
+        <h3>Session Tracker</h3>
+        <p>A web app that logs attendance and notes for recurring virtual class sessions and reports attendance over any date range.</p>
+        <p class="tags">Python, Flask, SQLite</p>
+      </article>
+    </section>
+
+    <section id="experience" aria-labelledby="experience-h">
+      <h2 id="experience-h">Experience</h2>
+
+      <div class="row">
+        <div class="when">2026 to present</div>
+        <div>
+          <h3>University Partnerships Intern</h3>
+          <p>TechStep Foundation</p>
+          <p class="next">Cybersecurity Analyst Intern from Spring 2027, through the Maryland Technology Internship Program.</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">2026 to present</div>
+        <div>
+          <h3>Website and Technology Intern</h3>
+          <p>National STEM Honor Society</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">2026 to present</div>
+        <div>
+          <h3>Interpreter</h3>
+          <p>Global Centre of Islamic Art</p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">2024 to present</div>
+        <div>
+          <h3>Interpreter and Virtual Course Moderator</h3>
+          <p>Deen Arts Foundation</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing" aria-labelledby="writing-h">
+      <h2 id="writing-h">Writing</h2>
+      <div class="row">
+        <div class="when">2026</div>
+        <div>
+          <h3>“The Language Between Us”</h3>
+          <p>Published in Phi Theta Kappa’s Nota Bene Literary &amp; Visual Arts Honors Anthology.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>© 2026 Hanan</footer>
+</body>
+</html>
